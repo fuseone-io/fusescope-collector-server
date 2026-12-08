@@ -64,13 +64,13 @@ type Sender interface {
 	SendCustomMessage(*protobufs.CustomMessage) (chan struct{}, error)
 }
 
-// Ingest is the ingress side of the OpAMP extension. It holds no key and
-// logs no message content.
+// Ingest is the ingress side of the OpAMP extension. It logs no message content.
 type Ingest struct {
-	logger *zap.Logger
-	dir    string
-	store  *ingestpolicy.Store
-	now    func() time.Time
+	logger   *zap.Logger
+	dir      string
+	store    *ingestpolicy.Store
+	now      func() time.Time
+	artifact atomic.Pointer[artifactCredential]
 
 	sender    sendSlot
 	acks      chan uint64
@@ -185,6 +185,8 @@ func (i *Ingest) OnCustomMessage(m *protobufs.CustomMessage) {
 		case i.wake <- struct{}{}:
 		default:
 		}
+	case artifactCredentialType:
+		i.acceptArtifactCredential(m.GetData())
 	case ingestpolicy.TypeReportAck:
 		seq, err := ingestpolicy.ParseReportAck(m.GetData())
 		if err != nil {

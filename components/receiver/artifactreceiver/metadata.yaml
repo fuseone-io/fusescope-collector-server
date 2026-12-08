@@ -1,0 +1,13 @@
+display_name: FuseScope Artifact Receiver
+type: artifactreceiver
+github_project: fuseone-io/fusescope-collector-server
+
+status:
+  disable_codecov_badge: true
+  class: receiver
+  stability:
+    alpha: [logs]
+  distributions: []
+
+tests:
+  skip_lifecycle: true
