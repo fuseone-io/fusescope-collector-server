@@ -20,6 +20,8 @@ receivers:
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/k8sclusterreceiver v0.164.1
   - gomod: github.com/fuseone-io/fusescope-collector-server/components/receiver/rumreceiver v0.0.0
     path: ./components/receiver/rumreceiver
+  - gomod: github.com/fuseone-io/fusescope-collector-server/components/receiver/artifactreceiver v0.0.0
+    path: ./components/receiver/artifactreceiver
 
 processors:
   - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.164.0

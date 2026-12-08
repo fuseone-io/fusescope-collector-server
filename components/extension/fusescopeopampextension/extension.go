@@ -73,6 +73,14 @@ func (*watcher) IngestPolicy() ingestpolicy.Source {
 	return noPolicy{}
 }
 
+// ArtifactCredential is the current credential for internal artifact intake.
+func (*watcher) ArtifactCredential() (string, bool) {
+	if a := agent.Current(); a != nil && a.Ingest() != nil {
+		return a.Ingest().ArtifactCredential()
+	}
+	return "", false
+}
+
 // IngestReporter carries the ingest report for one receiver at a time;
 // nil, nil without an ingress agent.
 func (*watcher) IngestReporter() (ingestpolicy.Reporter, error) {
